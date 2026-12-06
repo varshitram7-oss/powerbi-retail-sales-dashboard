@@ -10,11 +10,11 @@ Note, honestly: a .pbix file cannot be authored outside Power BI Desktop, so for
 3. Create these measures (Home → New measure) — type each one yourself:
    - `Total Sales = SUM(retail_sales_powerbi[Sales])`
    - `Total Profit = SUM(retail_sales_powerbi[Profit])`
-   - `Total Orders = COUNTROWS(retail_sales_powerbi)`
-   - `Avg Order Value = DIVIDE([Total Sales], [Total Orders])`
+   - `Sales Records = COUNTROWS(retail_sales_powerbi)` — the CSV has no Order ID column, so each row is a sales record, not a confirmed order
+   - `Average Sales per Record = DIVIDE([Total Sales], [Sales Records])`
    - `Profit % = DIVIDE([Total Profit], [Total Sales])`
 4. Page layout (one page, one story):
-   - Top row: 4 cards — Total Sales, Total Profit, Total Orders, Avg Order Value
+   - Top row: 4 cards — Total Sales, Total Profit, Sales Records, Average Sales per Record
    - Left: bar chart — Sales by City
    - Middle: line chart — Sales by Month (Date hierarchy → Month)
    - Right: donut chart — Sales by Category
@@ -26,4 +26,4 @@ Note, honestly: a .pbix file cannot be authored outside Power BI Desktop, so for
 
 ## Interview lines you can honestly say after building it
 - "I built a one-page Power BI dashboard from a 300-row sales dataset — KPI cards, city and category breakdowns, month trend, with slicers for city and channel."
-- "I wrote basic DAX measures: total sales, average order value, and profit percentage."
+- "I wrote basic DAX measures: total sales, average sales per record, and profit percentage."
